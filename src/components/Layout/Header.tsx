@@ -11,6 +11,21 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { usePathname } from 'next/navigation';
 import { BreadcrumbJsonLd } from '@/components/JsonLd';
 
+/** Message key in `Navigation` for each path segment that has a page. */
+const BREADCRUMB_KEYS: Record<string, string> = {
+  datenschutz: 'privacy',
+  impressum: 'impressum',
+  kontakt: 'contact',
+  contact: 'contact',
+  terms: 'terms',
+  nutzungsbedingungen: 'terms',
+  'conditions-d-utilisation': 'terms',
+  'termini-di-utilizzo': 'terms',
+  'terminos-de-uso': 'terms',
+  'termos-de-uso': 'terms',
+  'riyou-kiyaku': 'terms',
+};
+
 export default function Header() {
   const t = useTranslations('Navigation');
   const locale = useLocale();
@@ -31,7 +46,7 @@ export default function Header() {
       if (path !== locale) {
         currentPath += `/${path}`;
         items.push({
-          name: t(path),
+          name: BREADCRUMB_KEYS[path] ? t(BREADCRUMB_KEYS[path]) : path,
           url: `/${locale}${currentPath}`
         });
       }
